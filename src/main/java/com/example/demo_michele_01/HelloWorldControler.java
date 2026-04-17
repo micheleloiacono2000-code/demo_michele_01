@@ -13,9 +13,12 @@ public class HelloWorldControler {
         return "Hello world! 2";
     }
 
-    @GetMapping(path = "/ciao")
-    public  String ciao (@RequestParam (required = true) String nome , @RequestParam String provincia){
-        return "ciao  "  + nome +" "+ "com'è il tempo in" + " "+ provincia;
+    @GetMapping(path = "/ciao/{provincia}")
+    public  User ciao ( @PathVariable String provincia,
+                         @RequestParam (required = true) String nome)
+                         {
+      String  saluto = "Ciao " + nome +  "  com'è il tempo in  " + provincia;
+    return new User(nome , provincia , saluto);
     }
 
 }
